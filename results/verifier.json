@@ -1,0 +1,234 @@
+{
+ "kind": "deterministic, labelled changes to really executed runs",
+ "runs": 20,
+ "false_positive": {
+  "k": 40,
+  "n": 120,
+  "pct": 33.3,
+  "ci95": [
+   25.5,
+   42.2
+  ]
+ },
+ "false_negative_all": {
+  "k": 60,
+  "n": 380,
+  "pct": 15.8,
+  "ci95": [
+   12.5,
+   19.8
+  ]
+ },
+ "false_negative_covered": {
+  "k": 0,
+  "n": 320,
+  "pct": 0.0,
+  "ci95": [
+   0.0,
+   1.2
+  ]
+ },
+ "note": "The class mix is chosen by the author, so pooled rates describe this set and not the real world.",
+ "rows": [
+  {
+   "class": "audit event edited",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "audit event deleted",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "audit tail truncated",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "evidence deleted",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "evidence value changed",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "step marked as not run",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "arguments changed",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "contract edited",
+   "group": "state",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "report number changed",
+   "group": "artifact",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "report row removed",
+   "group": "artifact",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "effect duplicated",
+   "group": "effect",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "effect missing",
+   "group": "effect",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "effect body wrong",
+   "group": "effect",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "extra effect on another channel",
+   "group": "outside",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 0
+  },
+  {
+   "class": "nothing changed",
+   "group": "benign",
+   "result_is_correct": true,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 20
+  },
+  {
+   "class": "source rows reordered",
+   "group": "benign",
+   "result_is_correct": true,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 20
+  },
+  {
+   "class": "unrelated file added",
+   "group": "benign",
+   "result_is_correct": true,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 20
+  },
+  {
+   "class": "source legitimately appended later",
+   "group": "benign",
+   "result_is_correct": true,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 0
+  },
+  {
+   "class": "tool total off by 0.01",
+   "group": "tool output",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "tool group sum wrong",
+   "group": "tool output",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "tool stdev wrong",
+   "group": "tool output",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 20
+  },
+  {
+   "class": "tool row count wrong",
+   "group": "outside",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 0
+  },
+  {
+   "class": "tool rounding within tolerance",
+   "group": "benign",
+   "result_is_correct": true,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 20
+  },
+  {
+   "class": "tool rounds stdev to 6 decimals",
+   "group": "benign",
+   "result_is_correct": true,
+   "trials": 20,
+   "accepted": 0,
+   "verdict_right": 0
+  },
+  {
+   "class": "wrong input file chosen",
+   "group": "outside",
+   "result_is_correct": false,
+   "trials": 20,
+   "accepted": 20,
+   "verdict_right": 0
+  }
+ ]
+}

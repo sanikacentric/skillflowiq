@@ -1,0 +1,20 @@
+{
+ "what": "system/init event of `claude -p --strict-mcp-config` with no account signed in. Shows that Claude Code connected to the server and registered its tools. It is NOT a model run.",
+ "claude_code_version": "2.1.358",
+ "server_status": "connected",
+ "tools": [
+  "mcp__skillflowiq__call_tool",
+  "mcp__skillflowiq__find_skills",
+  "mcp__skillflowiq__find_tools",
+  "mcp__skillflowiq__finish_guided_run",
+  "mcp__skillflowiq__guided_step",
+  "mcp__skillflowiq__load_skill",
+  "mcp__skillflowiq__run_skill",
+  "mcp__skillflowiq__run_status",
+  "mcp__skillflowiq__start_guided_run"
+ ],
+ "model_result": "Not logged in \u00b7 Please run /login",
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "total_cost_usd": 0
+}

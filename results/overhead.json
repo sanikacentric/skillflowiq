@@ -1,0 +1,56 @@
+{
+ "kind": "measured on this machine",
+ "machine": {
+  "python": "3.13.18",
+  "cpus": 2,
+  "system": "Linux"
+ },
+ "workflow": "csv-metrics-report: 6 tool calls, 240 rows, one gate and one final verification",
+ "rows": [
+  {
+   "case": "plain MCP calls",
+   "runs": 30,
+   "p50_ms": 20.0,
+   "p95_ms": 24.3,
+   "cpu_ms_per_run_incl_children": 48.4,
+   "times_plain": 1.0
+  },
+  {
+   "case": "engine, no verification",
+   "runs": 30,
+   "p50_ms": 45.7,
+   "p95_ms": 54.5,
+   "cpu_ms_per_run_incl_children": 69.8,
+   "times_plain": 2.29
+  },
+  {
+   "case": "engine, verifier in-process",
+   "runs": 30,
+   "p50_ms": 63.4,
+   "p95_ms": 71.4,
+   "cpu_ms_per_run_incl_children": 86.6,
+   "times_plain": 3.17
+  },
+  {
+   "case": "engine, verifier in-process, no fsync per commit",
+   "runs": 30,
+   "p50_ms": 54.0,
+   "p95_ms": 62.0,
+   "cpu_ms_per_run_incl_children": 85.7,
+   "times_plain": 2.7
+  },
+  {
+   "case": "engine, verifier in its own process (default)",
+   "runs": 30,
+   "p50_ms": 309.3,
+   "p95_ms": 377.8,
+   "cpu_ms_per_run_incl_children": 344.8,
+   "times_plain": 15.46
+  }
+ ],
+ "memory": {
+  "server_rss_mib": 82.2,
+  "workbench_rss_mib": 72.4,
+  "peak_child_rss_mib": 98.5
+ }
+}

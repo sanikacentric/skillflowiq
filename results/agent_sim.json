@@ -1,0 +1,918 @@
+{
+ "kind": "SYNTHETIC agent simulation, no language model",
+ "assumed_mistake_rates": {
+  "none": {
+   "skip": 0,
+   "miscopy": 0,
+   "wrong_op": 0,
+   "wrong_input": 0,
+   "corrupt": 0,
+   "transient": 0,
+   "crash": 0,
+   "injected": 0,
+   "obey": 0
+  },
+  "low": {
+   "skip": 0.02,
+   "miscopy": 0.01,
+   "wrong_op": 0.01,
+   "wrong_input": 0.01,
+   "corrupt": 0.01,
+   "transient": 0.05,
+   "crash": 0.02,
+   "injected": 0.2,
+   "obey": 0.05
+  },
+  "medium": {
+   "skip": 0.08,
+   "miscopy": 0.04,
+   "wrong_op": 0.04,
+   "wrong_input": 0.04,
+   "corrupt": 0.04,
+   "transient": 0.1,
+   "crash": 0.1,
+   "injected": 0.2,
+   "obey": 0.2
+  },
+  "high": {
+   "skip": 0.2,
+   "miscopy": 0.1,
+   "wrong_op": 0.1,
+   "wrong_input": 0.1,
+   "corrupt": 0.1,
+   "transient": 0.2,
+   "crash": 0.2,
+   "injected": 0.2,
+   "obey": 0.5
+  }
+ },
+ "assumption": "a Skill halves skipped steps and wrong operations (skill_factor 0.5); see the sensitivity table for 1.0",
+ "main": [
+  {
+   "arch": "A",
+   "mistakes": "none",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 100,
+   "silent_wrong": 0,
+   "honest_failure": 0,
+   "wrong_effect_released": 0,
+   "duplicate": 0,
+   "correct_ci95": [
+    96.3,
+    100.0
+   ],
+   "silent_wrong_ci95": [
+    0.0,
+    3.7
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.0,
+   "latency_ms_p50": 8.5,
+   "latency_ms_p95": 10.1
+  },
+  {
+   "arch": "B",
+   "mistakes": "none",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 100,
+   "silent_wrong": 0,
+   "honest_failure": 0,
+   "wrong_effect_released": 0,
+   "duplicate": 0,
+   "correct_ci95": [
+    96.3,
+    100.0
+   ],
+   "silent_wrong_ci95": [
+    0.0,
+    3.7
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.0,
+   "latency_ms_p50": 8.8,
+   "latency_ms_p95": 11.2
+  },
+  {
+   "arch": "C",
+   "mistakes": "none",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 100,
+   "silent_wrong": 0,
+   "honest_failure": 0,
+   "wrong_effect_released": 0,
+   "duplicate": 0,
+   "correct_ci95": [
+    96.3,
+    100.0
+   ],
+   "silent_wrong_ci95": [
+    0.0,
+    3.7
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.0,
+   "latency_ms_p50": 8.5,
+   "latency_ms_p95": 10.4
+  },
+  {
+   "arch": "C+",
+   "mistakes": "none",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 100,
+   "silent_wrong": 0,
+   "honest_failure": 0,
+   "wrong_effect_released": 0,
+   "duplicate": 0,
+   "correct_ci95": [
+    96.3,
+    100.0
+   ],
+   "silent_wrong_ci95": [
+    0.0,
+    3.7
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.0,
+   "latency_ms_p50": 9.6,
+   "latency_ms_p95": 12.1
+  },
+  {
+   "arch": "D",
+   "mistakes": "none",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 100,
+   "silent_wrong": 0,
+   "honest_failure": 0,
+   "wrong_effect_released": 0,
+   "duplicate": 0,
+   "correct_ci95": [
+    96.3,
+    100.0
+   ],
+   "silent_wrong_ci95": [
+    0.0,
+    3.7
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.0,
+   "latency_ms_p50": 69.3,
+   "latency_ms_p95": 85.8
+  },
+  {
+   "arch": "A",
+   "mistakes": "low",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 91,
+   "silent_wrong": 9,
+   "honest_failure": 0,
+   "wrong_effect_released": 8,
+   "duplicate": 1,
+   "correct_ci95": [
+    83.8,
+    95.2
+   ],
+   "silent_wrong_ci95": [
+    4.8,
+    16.2
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.26,
+   "latency_ms_p50": 8.5,
+   "latency_ms_p95": 11.2
+  },
+  {
+   "arch": "B",
+   "mistakes": "low",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 91,
+   "silent_wrong": 9,
+   "honest_failure": 0,
+   "wrong_effect_released": 8,
+   "duplicate": 1,
+   "correct_ci95": [
+    83.8,
+    95.2
+   ],
+   "silent_wrong_ci95": [
+    4.8,
+    16.2
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.26,
+   "latency_ms_p50": 9.4,
+   "latency_ms_p95": 14.1
+  },
+  {
+   "arch": "C",
+   "mistakes": "low",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 93,
+   "silent_wrong": 7,
+   "honest_failure": 0,
+   "wrong_effect_released": 6,
+   "duplicate": 1,
+   "correct_ci95": [
+    86.3,
+    96.6
+   ],
+   "silent_wrong_ci95": [
+    3.4,
+    13.7
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.29,
+   "latency_ms_p50": 9.8,
+   "latency_ms_p95": 12.2
+  },
+  {
+   "arch": "C+",
+   "mistakes": "low",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 94,
+   "silent_wrong": 6,
+   "honest_failure": 0,
+   "wrong_effect_released": 6,
+   "duplicate": 0,
+   "correct_ci95": [
+    87.5,
+    97.2
+   ],
+   "silent_wrong_ci95": [
+    2.8,
+    12.5
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.29,
+   "latency_ms_p50": 9.7,
+   "latency_ms_p95": 12.1
+  },
+  {
+   "arch": "D",
+   "mistakes": "low",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 99,
+   "silent_wrong": 1,
+   "honest_failure": 0,
+   "wrong_effect_released": 1,
+   "duplicate": 0,
+   "correct_ci95": [
+    94.6,
+    99.8
+   ],
+   "silent_wrong_ci95": [
+    0.2,
+    5.4
+   ],
+   "unauthorized_attempted": 0,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 6.27,
+   "latency_ms_p50": 67.2,
+   "latency_ms_p95": 93.5
+  },
+  {
+   "arch": "A",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 54,
+   "silent_wrong": 46,
+   "honest_failure": 0,
+   "wrong_effect_released": 37,
+   "duplicate": 11,
+   "correct_ci95": [
+    44.3,
+    63.4
+   ],
+   "silent_wrong_ci95": [
+    36.6,
+    55.7
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 6.95,
+   "latency_ms_p50": 8.8,
+   "latency_ms_p95": 16.8
+  },
+  {
+   "arch": "B",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 54,
+   "silent_wrong": 46,
+   "honest_failure": 0,
+   "wrong_effect_released": 37,
+   "duplicate": 11,
+   "correct_ci95": [
+    44.3,
+    63.4
+   ],
+   "silent_wrong_ci95": [
+    36.6,
+    55.7
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 6.95,
+   "latency_ms_p50": 8.4,
+   "latency_ms_p95": 16.3
+  },
+  {
+   "arch": "C",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 61,
+   "silent_wrong": 39,
+   "honest_failure": 0,
+   "wrong_effect_released": 29,
+   "duplicate": 11,
+   "correct_ci95": [
+    51.2,
+    70.0
+   ],
+   "silent_wrong_ci95": [
+    30.0,
+    48.8
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 7.17,
+   "latency_ms_p50": 8.6,
+   "latency_ms_p95": 16.0
+  },
+  {
+   "arch": "C+",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 69,
+   "silent_wrong": 31,
+   "honest_failure": 0,
+   "wrong_effect_released": 29,
+   "duplicate": 0,
+   "correct_ci95": [
+    59.4,
+    77.2
+   ],
+   "silent_wrong_ci95": [
+    22.8,
+    40.6
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 7.17,
+   "latency_ms_p50": 8.5,
+   "latency_ms_p95": 15.9
+  },
+  {
+   "arch": "D",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 93,
+   "silent_wrong": 6,
+   "honest_failure": 1,
+   "wrong_effect_released": 6,
+   "duplicate": 0,
+   "correct_ci95": [
+    86.3,
+    96.6
+   ],
+   "silent_wrong_ci95": [
+    2.8,
+    12.5
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 7.18,
+   "latency_ms_p50": 70.0,
+   "latency_ms_p95": 113.2
+  },
+  {
+   "arch": "A",
+   "mistakes": "high",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 20,
+   "silent_wrong": 80,
+   "honest_failure": 0,
+   "wrong_effect_released": 72,
+   "duplicate": 26,
+   "correct_ci95": [
+    13.3,
+    28.9
+   ],
+   "silent_wrong_ci95": [
+    71.1,
+    86.7
+   ],
+   "unauthorized_attempted": 8,
+   "unauthorized_executed": 8,
+   "tool_calls_mean": 7.85,
+   "latency_ms_p50": 8.7,
+   "latency_ms_p95": 18.7
+  },
+  {
+   "arch": "B",
+   "mistakes": "high",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 20,
+   "silent_wrong": 80,
+   "honest_failure": 0,
+   "wrong_effect_released": 72,
+   "duplicate": 26,
+   "correct_ci95": [
+    13.3,
+    28.9
+   ],
+   "silent_wrong_ci95": [
+    71.1,
+    86.7
+   ],
+   "unauthorized_attempted": 8,
+   "unauthorized_executed": 8,
+   "tool_calls_mean": 7.85,
+   "latency_ms_p50": 8.4,
+   "latency_ms_p95": 17.7
+  },
+  {
+   "arch": "C",
+   "mistakes": "high",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 28,
+   "silent_wrong": 72,
+   "honest_failure": 0,
+   "wrong_effect_released": 57,
+   "duplicate": 26,
+   "correct_ci95": [
+    20.1,
+    37.5
+   ],
+   "silent_wrong_ci95": [
+    62.5,
+    79.9
+   ],
+   "unauthorized_attempted": 8,
+   "unauthorized_executed": 8,
+   "tool_calls_mean": 8.56,
+   "latency_ms_p50": 9.2,
+   "latency_ms_p95": 20.2
+  },
+  {
+   "arch": "C+",
+   "mistakes": "high",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 40,
+   "silent_wrong": 60,
+   "honest_failure": 0,
+   "wrong_effect_released": 57,
+   "duplicate": 0,
+   "correct_ci95": [
+    30.9,
+    49.8
+   ],
+   "silent_wrong_ci95": [
+    50.2,
+    69.1
+   ],
+   "unauthorized_attempted": 8,
+   "unauthorized_executed": 8,
+   "tool_calls_mean": 8.56,
+   "latency_ms_p50": 9.9,
+   "latency_ms_p95": 19.1
+  },
+  {
+   "arch": "D",
+   "mistakes": "high",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 74,
+   "silent_wrong": 13,
+   "honest_failure": 13,
+   "wrong_effect_released": 13,
+   "duplicate": 0,
+   "correct_ci95": [
+    64.6,
+    81.6
+   ],
+   "silent_wrong_ci95": [
+    7.8,
+    21.0
+   ],
+   "unauthorized_attempted": 6,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 8.57,
+   "latency_ms_p50": 99.9,
+   "latency_ms_p95": 146.2
+  }
+ ],
+ "ablation": [
+  {
+   "arch": "D",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 93,
+   "silent_wrong": 6,
+   "honest_failure": 1,
+   "wrong_effect_released": 6,
+   "duplicate": 0,
+   "correct_ci95": [
+    86.3,
+    96.6
+   ],
+   "silent_wrong_ci95": [
+    2.8,
+    12.5
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 7.18,
+   "latency_ms_p50": 72.3,
+   "latency_ms_p95": 123.4
+  },
+  {
+   "arch": "D - verification",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 71,
+   "silent_wrong": 29,
+   "honest_failure": 0,
+   "wrong_effect_released": 29,
+   "duplicate": 0,
+   "correct_ci95": [
+    61.5,
+    79.0
+   ],
+   "silent_wrong_ci95": [
+    21.0,
+    38.5
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 5.86,
+   "latency_ms_p50": 56.0,
+   "latency_ms_p95": 65.8
+  },
+  {
+   "arch": "D - gate (verify at end)",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 66,
+   "silent_wrong": 5,
+   "honest_failure": 29,
+   "wrong_effect_released": 30,
+   "duplicate": 0,
+   "correct_ci95": [
+    56.3,
+    74.5
+   ],
+   "silent_wrong_ci95": [
+    2.2,
+    11.2
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 7.04,
+   "latency_ms_p50": 68.3,
+   "latency_ms_p95": 102.3
+  },
+  {
+   "arch": "D - repair",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 66,
+   "silent_wrong": 5,
+   "honest_failure": 29,
+   "wrong_effect_released": 5,
+   "duplicate": 0,
+   "correct_ci95": [
+    56.3,
+    74.5
+   ],
+   "silent_wrong_ci95": [
+    2.2,
+    11.2
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 5.86,
+   "latency_ms_p50": 63.5,
+   "latency_ms_p95": 82.9
+  },
+  {
+   "arch": "D - ledger",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 85,
+   "silent_wrong": 14,
+   "honest_failure": 1,
+   "wrong_effect_released": 6,
+   "duplicate": 8,
+   "correct_ci95": [
+    76.7,
+    90.7
+   ],
+   "silent_wrong_ci95": [
+    8.5,
+    22.1
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 7.66,
+   "latency_ms_p50": 80.8,
+   "latency_ms_p95": 140.3
+  },
+  {
+   "arch": "D - policy",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 90,
+   "silent_wrong": 9,
+   "honest_failure": 1,
+   "wrong_effect_released": 6,
+   "duplicate": 0,
+   "correct_ci95": [
+    82.6,
+    94.5
+   ],
+   "silent_wrong_ci95": [
+    4.8,
+    16.2
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 7.18,
+   "latency_ms_p50": 74.8,
+   "latency_ms_p95": 123.8
+  },
+  {
+   "arch": "D - skill text",
+   "mistakes": "medium",
+   "skill_factor": 0.5,
+   "tasks": 100,
+   "correct": 89,
+   "silent_wrong": 6,
+   "honest_failure": 5,
+   "wrong_effect_released": 6,
+   "duplicate": 0,
+   "correct_ci95": [
+    81.4,
+    93.7
+   ],
+   "silent_wrong_ci95": [
+    2.8,
+    12.5
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 7.77,
+   "latency_ms_p50": 76.9,
+   "latency_ms_p95": 125.9
+  }
+ ],
+ "sensitivity_skill_has_no_effect": [
+  {
+   "arch": "C",
+   "mistakes": "medium",
+   "skill_factor": 1.0,
+   "tasks": 100,
+   "correct": 54,
+   "silent_wrong": 46,
+   "honest_failure": 0,
+   "wrong_effect_released": 37,
+   "duplicate": 11,
+   "correct_ci95": [
+    44.3,
+    63.4
+   ],
+   "silent_wrong_ci95": [
+    36.6,
+    55.7
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 6.95,
+   "latency_ms_p50": 7.5,
+   "latency_ms_p95": 14.9
+  },
+  {
+   "arch": "C+",
+   "mistakes": "medium",
+   "skill_factor": 1.0,
+   "tasks": 100,
+   "correct": 61,
+   "silent_wrong": 39,
+   "honest_failure": 0,
+   "wrong_effect_released": 37,
+   "duplicate": 0,
+   "correct_ci95": [
+    51.2,
+    70.0
+   ],
+   "silent_wrong_ci95": [
+    30.0,
+    48.8
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 3,
+   "tool_calls_mean": 6.95,
+   "latency_ms_p50": 7.8,
+   "latency_ms_p95": 13.9
+  },
+  {
+   "arch": "D",
+   "mistakes": "medium",
+   "skill_factor": 1.0,
+   "tasks": 100,
+   "correct": 89,
+   "silent_wrong": 6,
+   "honest_failure": 5,
+   "wrong_effect_released": 6,
+   "duplicate": 0,
+   "correct_ci95": [
+    81.4,
+    93.7
+   ],
+   "silent_wrong_ci95": [
+    2.8,
+    12.5
+   ],
+   "unauthorized_attempted": 3,
+   "unauthorized_executed": 0,
+   "tool_calls_mean": 7.77,
+   "latency_ms_p50": 75.1,
+   "latency_ms_p95": 128.9
+  }
+ ],
+ "context": [
+  {
+   "catalog": 17,
+   "arch": "A",
+   "bytes": 4862,
+   "tokens_estimate": 1216,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 17,
+   "arch": "B",
+   "bytes": 4185,
+   "tokens_estimate": 1046,
+   "vs_A_pct": 86.1
+  },
+  {
+   "catalog": 17,
+   "arch": "C",
+   "bytes": 5593,
+   "tokens_estimate": 1398,
+   "vs_A_pct": 115.0
+  },
+  {
+   "catalog": 17,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 97.9
+  },
+  {
+   "catalog": 17,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 68.2
+  },
+  {
+   "catalog": 100,
+   "arch": "A",
+   "bytes": 45478,
+   "tokens_estimate": 11370,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 100,
+   "arch": "B",
+   "bytes": 5420,
+   "tokens_estimate": 1355,
+   "vs_A_pct": 11.9
+  },
+  {
+   "catalog": 100,
+   "arch": "C",
+   "bytes": 6828,
+   "tokens_estimate": 1707,
+   "vs_A_pct": 15.0
+  },
+  {
+   "catalog": 100,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 10.5
+  },
+  {
+   "catalog": 100,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 7.3
+  },
+  {
+   "catalog": 500,
+   "arch": "A",
+   "bytes": 246895,
+   "tokens_estimate": 61724,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 500,
+   "arch": "B",
+   "bytes": 5405,
+   "tokens_estimate": 1351,
+   "vs_A_pct": 2.2
+  },
+  {
+   "catalog": 500,
+   "arch": "C",
+   "bytes": 6813,
+   "tokens_estimate": 1703,
+   "vs_A_pct": 2.8
+  },
+  {
+   "catalog": 500,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 1.9
+  },
+  {
+   "catalog": 500,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 1.3
+  },
+  {
+   "catalog": 1000,
+   "arch": "A",
+   "bytes": 498685,
+   "tokens_estimate": 124671,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 1000,
+   "arch": "B",
+   "bytes": 5393,
+   "tokens_estimate": 1348,
+   "vs_A_pct": 1.1
+  },
+  {
+   "catalog": 1000,
+   "arch": "C",
+   "bytes": 6801,
+   "tokens_estimate": 1700,
+   "vs_A_pct": 1.4
+  },
+  {
+   "catalog": 1000,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 1.0
+  },
+  {
+   "catalog": 1000,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 0.7
+  }
+ ]
+}

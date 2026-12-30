@@ -1,0 +1,31 @@
+# SkillFlowIQ verification contract. This file is an extension, not part of the Agent Skills standard.
+apiVersion: skillflowiq/v1
+skill: batch-digest
+version: 1.0.0
+tools: [workbench/list_files, workbench/digest_batch, workbench/publish_record]
+inputs:
+  type: object
+  additionalProperties: false
+  required: [path, channel, delay_ms]
+  properties:
+    path: {type: string}
+    channel: {type: string}
+    delay_ms: {type: integer, minimum: 0, maximum: 5000}
+steps:
+  - id: listing
+    tool: workbench/list_files
+    args: {path: $inputs.path}
+    output_schema: {type: object, required: [count]}
+  - id: batch
+    tool: workbench/digest_batch
+    args: {path: $inputs.path, delay_ms: $inputs.delay_ms}
+    needs: [listing]
+    output_schema: {type: object, required: [files, digest]}
+  - id: publish
+    tool: workbench/publish_record
+    args: {channel: $inputs.channel, reference: $run.id, body: $steps.batch.output.digest}
+    needs: [batch]
+    output_schema: {type: object, required: [record_id]}
+checks:
+  - {id: all_files_hashed, kind: expr, covers: [batch], params: {op: eq, left: $steps.batch.output.files, right: $steps.listing.output.count}}
+  - {id: published_once, kind: sqlite_effect_count, covers: [publish], params: {db: outbox.db, channel: $inputs.channel, reference: $run.id, body: $steps.batch.output.digest}}

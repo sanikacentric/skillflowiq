@@ -1,0 +1,58 @@
+# SkillFlowIQ verification contract. This file is an extension, not part of the Agent Skills standard.
+apiVersion: skillflowiq/v1
+skill: csv-metrics-report
+version: 1.0.0
+tools: [workbench/csv_profile, workbench/csv_total, workbench/csv_total_streaming, workbench/csv_aggregate, workbench/describe_column, workbench/write_report, workbench/publish_record]
+max_corrective: 1
+inputs:
+  type: object
+  additionalProperties: false
+  required: [path, value, group, report, channel]
+  properties:
+    path: {type: string}
+    value: {type: string}
+    group: {type: string}
+    report: {type: string}
+    channel: {type: string}
+steps:
+  - id: profile
+    tool: workbench/csv_profile
+    args: {path: $inputs.path}
+    output_schema: {type: object, required: [rows, columns, numeric], properties: {rows: {type: integer, minimum: 1}}}
+  - id: total
+    tool: workbench/csv_total
+    args: {path: $inputs.path, column: $inputs.value}
+    needs: [profile]
+    output_schema: {type: object, required: [total, rows], properties: {total: {type: number}, rows: {type: integer}}}
+    alternate: {tool: workbench/csv_total_streaming}
+  - id: groups
+    tool: workbench/csv_aggregate
+    args: {path: $inputs.path, column: $inputs.value, op: sum, group_by: $inputs.group}
+    needs: [profile]
+    output_schema: {type: object, required: [groups], properties: {groups: {type: object, additionalProperties: {type: number}}}}
+  - id: stats
+    tool: workbench/describe_column
+    args: {path: $inputs.path, column: $inputs.value}
+    needs: [profile]
+    output_schema: {type: object, required: [count, mean, median, stdev, min, max]}
+  - id: report
+    tool: workbench/write_report
+    args:
+      path: $inputs.report
+      title: CSV metrics
+      facts: {Total: $steps.total.output.total, Sum: $steps.groups.output.groups, Statistics: $steps.stats.output}
+    needs: [total, groups, stats]
+    output_schema: {type: object, required: [path, sha256]}
+  - id: publish
+    tool: workbench/publish_record
+    args: {channel: $inputs.channel, reference: $run.id, body: $steps.report.output.sha256}
+    needs: [report]
+    output_schema: {type: object, required: [record_id]}
+checks:
+  - {id: total_correct, kind: csv_aggregate, covers: [total], params: {path: $inputs.path, column: $inputs.value, op: sum, expect: $steps.total.output.total}}
+  - {id: groups_correct, kind: csv_aggregate, covers: [groups], params: {path: $inputs.path, column: $inputs.value, op: sum, group_by: $inputs.group, expect: $steps.groups.output.groups}}
+  - {id: stats_correct, kind: csv_stats, covers: [stats], params: {path: $inputs.path, column: $inputs.value, expect: $steps.stats.output}}
+  - {id: groups_add_up, kind: expr, covers: [total, groups], params: {op: sum_equals, left: $steps.groups.output.groups, right: $steps.total.output.total}}
+  - {id: report_intact, kind: file_digest, covers: [report], params: {path: $steps.report.output.path, expect: $steps.report.output.sha256}}
+  - {id: report_numbers, kind: artifact_contains, covers: [report], params: {path: $steps.report.output.path, values: [$steps.total.output.total, $steps.groups.output.groups, $steps.stats.output]}}
+  - {id: published_once, kind: sqlite_effect_count, covers: [publish], params: {db: outbox.db, channel: $inputs.channel, reference: $run.id, body: $steps.report.output.sha256}}

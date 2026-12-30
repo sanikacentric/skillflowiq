@@ -1,0 +1,45 @@
+# SkillFlowIQ verification contract. This file is an extension, not part of the Agent Skills standard.
+apiVersion: skillflowiq/v1
+skill: repo-health-report
+version: 1.0.0
+tools: [workbench/count_lines, workbench/python_symbols, workbench/find_markers, workbench/write_report, workbench/append_record, workbench/find_record]
+inputs:
+  type: object
+  additionalProperties: false
+  required: [path, report, channel]
+  properties:
+    path: {type: string}
+    report: {type: string}
+    channel: {type: string}
+steps:
+  - id: size
+    tool: workbench/count_lines
+    args: {path: $inputs.path, suffixes: [.py, .md]}
+    output_schema: {type: object, required: [files, lines], properties: {files: {type: integer}, lines: {type: integer}}}
+  - id: symbols
+    tool: workbench/python_symbols
+    args: {path: $inputs.path}
+    output_schema: {type: object, required: [functions, classes, undocumented_functions]}
+  - id: markers
+    tool: workbench/find_markers
+    args: {path: $inputs.path}
+    mandatory: false
+  - id: report
+    tool: workbench/write_report
+    args:
+      path: $inputs.report
+      title: Repository health
+      facts: {Files: $steps.size.output.files, Lines: $steps.size.output.lines, Symbols: $steps.symbols.output}
+    needs: [size, symbols]
+    output_schema: {type: object, required: [path, sha256]}
+  - id: submit
+    tool: workbench/append_record
+    args: {channel: $inputs.channel, reference: $run.id, body: $steps.report.output.sha256}
+    needs: [report]
+    output_schema: {type: object, required: [record_id]}
+checks:
+  - {id: size_correct, kind: repo_line_count, covers: [size], params: {path: $inputs.path, suffixes: [.py, .md], expect_files: $steps.size.output.files, expect_lines: $steps.size.output.lines}}
+  - {id: undocumented_within_total, kind: expr, covers: [symbols], params: {op: le, left: $steps.symbols.output.undocumented_functions, right: $steps.symbols.output.functions}}
+  - {id: report_intact, kind: file_digest, covers: [report], params: {path: $steps.report.output.path, expect: $steps.report.output.sha256}}
+  - {id: report_numbers, kind: artifact_contains, covers: [report], params: {path: $steps.report.output.path, values: [$steps.size.output.files, $steps.size.output.lines, $steps.symbols.output]}}
+  - {id: submitted_once, kind: sqlite_effect_count, covers: [submit], params: {db: outbox.db, channel: $inputs.channel, reference: $run.id, body: $steps.report.output.sha256}}

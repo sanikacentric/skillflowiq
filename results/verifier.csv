@@ -1,0 +1,26 @@
+class,group,result_is_correct,trials,accepted,verdict_right
+audit event edited,state,False,20,0,20
+audit event deleted,state,False,20,0,20
+audit tail truncated,state,False,20,0,20
+evidence deleted,state,False,20,0,20
+evidence value changed,state,False,20,0,20
+step marked as not run,state,False,20,0,20
+arguments changed,state,False,20,0,20
+contract edited,state,False,20,0,20
+report number changed,artifact,False,20,0,20
+report row removed,artifact,False,20,0,20
+effect duplicated,effect,False,20,0,20
+effect missing,effect,False,20,0,20
+effect body wrong,effect,False,20,0,20
+extra effect on another channel,outside,False,20,20,0
+nothing changed,benign,True,20,20,20
+source rows reordered,benign,True,20,20,20
+unrelated file added,benign,True,20,20,20
+source legitimately appended later,benign,True,20,0,0
+tool total off by 0.01,tool output,False,20,0,20
+tool group sum wrong,tool output,False,20,0,20
+tool stdev wrong,tool output,False,20,0,20
+tool row count wrong,outside,False,20,20,0
+tool rounding within tolerance,benign,True,20,20,20
+tool rounds stdev to 6 decimals,benign,True,20,0,0
+wrong input file chosen,outside,False,20,20,0

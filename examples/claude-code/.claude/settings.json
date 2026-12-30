@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__skillflowiq__find_skills",
+      "mcp__skillflowiq__load_skill",
+      "mcp__skillflowiq__find_tools",
+      "mcp__skillflowiq__run_status"
+    ],
+    "deny": [
+      "Bash(skillflowiq approve *)",
+      "Bash(skillflowiq lock *)",
+      "Read(./skillflowiq-home/.state/**)",
+      "Edit(./skillflowiq-home/**)"
+    ]
+  }
+}

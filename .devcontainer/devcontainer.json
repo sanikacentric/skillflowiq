@@ -1,0 +1,6 @@
+{
+  "name": "SkillFlowIQ",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "pip install -e '.[dev]'"
+}

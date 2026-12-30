@@ -1,0 +1,50 @@
+{
+  "project": "SkillFlowIQ",
+  "updated": "2026-12-30",
+  "phases": {
+    "1_research": {
+      "status": "done",
+      "output": "docs/PRIOR_ART.md"
+    },
+    "2_design": {
+      "status": "done",
+      "output": "docs/ARCHITECTURE.md"
+    },
+    "3_core": {
+      "status": "done",
+      "output": "src/skillflowiq",
+      "check": "python -m pytest"
+    },
+    "4_mcp_and_skills": {
+      "status": "done",
+      "output": "src/skillflowiq/server.py, tasks_ext.py, template/skills"
+    },
+    "5_tests_and_security": {
+      "status": "done",
+      "output": "tests/, benchmarks/security_bench.py"
+    },
+    "6_benchmarks": {
+      "status": "done",
+      "output": "results/, docs/RESULTS.md",
+      "check": "python -m benchmarks"
+    },
+    "7_dashboard": {
+      "status": "done",
+      "output": "docs/index.html",
+      "check": "python dashboard/build.py"
+    },
+    "8_documentation": {
+      "status": "done",
+      "output": "README.md, docs/"
+    },
+    "9_live_claude_code": {
+      "status": "waiting for the owner",
+      "reason": "needs a sign-in with the owner's Claude plan",
+      "next": "docs/CLAUDE_CODE.md, section 'Run the live evaluation'"
+    },
+    "10_publication": {
+      "status": "done",
+      "output": "https://github.com/sanikacentric/skillflowiq"
+    }
+  }
+}

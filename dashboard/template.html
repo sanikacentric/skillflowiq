@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillFlowIQ results</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#deded9;--accent:#257de0;--accent-soft:#e3effc;--muted:#a9a9a4;--good:#0aac23;--warning:#fbb315;--critical:#dc3c3d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#333;--accent:#338ced;--accent-soft:#16283c;--muted:#6d6d6a}}
+:root[data-theme=dark]{color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--ink2:#a3a3a3;--line:#333;--accent:#338ced;--accent-soft:#16283c;--muted:#6d6d6a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}h3{font-size:16px;margin:24px 0 6px}p{margin:0 0 12px;max-width:72ch}.sub{color:var(--ink2)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:20px}
+.mode{display:inline-block;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);margin:4px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:15px}a{color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0 16px}label{font-size:14px;color:var(--ink2);display:grid;gap:4px;max-width:100%;min-width:0}
+select,button{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:6px;padding:8px 10px;min-height:42px;max-width:100%}select{width:100%}
+button{cursor:pointer}button.main{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin-bottom:12px}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;grid-template-columns:minmax(90px,210px) 1fr;gap:10px 14px;align-items:center;font-size:15px}.bars small{display:block;color:var(--ink2);font-size:13px;line-height:1.3}
+.track{display:flex;gap:2px;height:24px;align-items:stretch}.seg{border-radius:4px;min-width:2px;font-size:13px;line-height:24px;padding-left:6px;overflow:hidden;white-space:nowrap}
+.val{font-size:14px;margin-left:8px;line-height:24px;white-space:nowrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--ink2);font-size:13.5px}td.n,th.n{text-align:right}
+details{margin-top:14px}summary{cursor:pointer;color:var(--ink2);font-size:15px;padding:6px 0}
+.graph{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:12px 0}.node{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}.node b{display:block;font-size:15px}.node span{color:var(--ink2);font-size:13px;overflow-wrap:anywhere}
+.node[data-s=running]{border-color:var(--accent);background:var(--accent-soft)}.node[data-s=succeeded]{border-color:var(--good)}.node[data-s=bad]{border-color:var(--critical)}.node[data-s=waiting]{border-color:var(--warning)}
+.log{font:13px/1.55 var(--mono);height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--page)}.log div{padding:1px 4px;overflow-wrap:anywhere}.log .cur{background:var(--accent-soft)}.log .bad{border-left:3px solid var(--critical)}.log .ok{border-left:3px solid var(--good)}.log i{font-style:normal;color:var(--ink2)}
+input[type=range]{width:100%;accent-color:var(--accent)}.spans{display:grid;gap:3px;font-size:13px}.sp{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center}.sp div:last-child{position:relative;height:14px}.sp i{position:absolute;height:10px;top:2px;border-radius:3px;background:var(--accent);min-width:2px}.sp i.err{background:var(--critical)}.sp i.v{background:var(--muted)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);font-size:13px;padding:6px 9px;border-radius:6px;max-width:280px;display:none;z-index:9}code{font-family:var(--mono);font-size:.92em}
+ul{padding-left:20px;margin:0 0 12px}li{margin:6px 0;max-width:72ch}
+@media(max-width:560px){section{padding:18px 14px}main{padding:20px 12px 60px}.bars{grid-template-columns:1fr;gap:4px}.bars>:nth-child(even){margin-bottom:10px}.sp{grid-template-columns:104px 1fr}h1{font-size:25px}}
+@media(prefers-reduced-motion:no-preference){.node{transition:background .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<main>
+<h1>SkillFlowIQ: check the work before the side effect</h1>
+<p>An execution engine for MCP tools and Agent Skills. Independent code recomputes the results, and nothing irreversible is released until those checks pass.</p>
+<div class="mode" id="mode"></div>
+<nav><a href="#outcomes">Outcomes</a><a href="#replay">Watch a run</a><a href="#context">Context</a><a href="#discovery">Discovery</a><a href="#recovery">Recovery</a><a href="#verifier">Verifier accuracy</a><a href="#security">Security</a><a href="#cost">Cost</a><a href="#claude">Claude Code</a></nav>
+
+<section id="outcomes"><h2>What reaches the user</h2>
+<p class="sub"><b>Synthetic simulation, no language model.</b> One scripted agent does the same 100 jobs under each setup and makes the same seeded mistakes. The mistake rates are assumptions, so read the differences between setups and not the absolute numbers.</p>
+<div class="controls"><label>Compare<select id="oview"><option value="main">Architectures</option><option value="ablation">SkillFlowIQ with one part removed</option></select></label><label id="olevelbox">How often the agent slips<select id="olevel"><option value="none">Never</option><option value="low">Rarely</option><option value="medium" selected>Sometimes</option><option value="high">Often</option></select></label></div>
+<div class="legend"><span><i class="sw" style="background:var(--good)"></i>✓ Correct</span><span><i class="sw" style="background:var(--warning)"></i>! Stopped and said so</span><span><i class="sw" style="background:var(--critical)"></i>✕ Wrong but reported as done</span></div>
+<div class="bars" id="obars"></div><p id="onote" class="sub" style="margin-top:14px"></p>
+<details><summary>Show the table</summary><div class="scroll" id="otable"></div></details></section>
+
+<section id="replay"><h2>Watch a run</h2><p class="sub" id="rtext"></p>
+<div class="controls"><label>Scenario<select id="rsel"></select></label><button id="rplay" class="main">Play</button><button id="rlive" hidden>Run it now</button></div>
+<input type="range" id="rpos" min="0" value="0" aria-label="Position in the event log"><div class="graph" id="rgraph"></div><p id="rout" aria-live="polite"></p><div class="log" id="rlog" tabindex="0" aria-label="Audit log"></div>
+<details><summary>Show the trace (OpenTelemetry spans)</summary><div class="spans" id="rspans" style="margin-top:8px"></div></details></section>
+
+<section id="context"><h2>Context used by one job</h2><p class="sub">Measured bytes of the real definitions, Skill text and responses. The catalog is synthetic around 17 real tools. Token figures are estimates (bytes ÷ 4).</p>
+<div class="controls"><label>Tools in the catalog<select id="csel"><option>17</option><option>100</option><option selected>500</option><option>1000</option></select></label></div><div class="bars" id="cbars"></div>
+<p class="sub" style="margin-top:14px">Dynamic discovery gives almost all of the saving, and Claude Code already does that by default. Loading everything is a baseline here, not a description of Claude Code.</p></section>
+
+<section id="discovery"><h2>Finding the right tool</h2><p class="sub">Recorded results of labelled queries. Keyword search is reliable when the query uses the tool's own words and poor when it does not.</p><div class="scroll" id="dtable"></div>
+<div class="controls"><label>Catalog<select id="dcat"><option>100</option><option selected>1000</option></select></label><label>Query<select id="dq"></select></label></div><div class="scroll" id="dres"></div></section>
+
+<section id="recovery"><h2>Killed at the worst moment</h2><p class="sub">Real <code>SIGKILL</code>, then a new process. Duplicates are counted in the target database, not in the engine's own records.</p><div class="scroll" id="xtable"></div></section>
+<section id="verifier"><h2>How often the verifier is wrong</h2><p class="sub" id="vtext"></p><div class="scroll" id="vtable"></div></section>
+<section id="security"><h2>Attacks that were really executed</h2><p class="sub" id="stext"></p><div class="scroll" id="stable"></div></section>
+<section id="cost"><h2>What it costs</h2><p class="sub">Six real tool calls over stdio. Measured on one two-core machine, so the ratios matter more than the milliseconds.</p><div class="scroll" id="ktable"></div><p id="kmem" class="sub" style="margin-top:12px"></p></section>
+<section id="claude"><h2>Claude Code</h2><div id="ctext"></div></section>
+</main><div id="tip"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),TOKEN='__LIVE_TOKEN__',$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>`<th class="${h[1]||''}">${esc(h[0])}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td class="${heads[i][1]||''}">${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
+const kb=b=>b<1e4?b.toLocaleString('en')+' B':Math.round(b/1000).toLocaleString('en')+' KB';
+$('mode').textContent=TOKEN?'Live server: “Run it now” executes a scenario on this machine. All other figures are recorded.':'Recorded results, built '+D.built+'. Nothing on this page is running.';
+document.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]'),b=$('tip');if(!t){b.style.display='none';return}b.textContent=t.dataset.tip;b.style.display='block';b.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-b.offsetWidth-8))+'px';b.style.top=(e.clientY+16+b.offsetHeight>innerHeight?e.clientY-b.offsetHeight-10:e.clientY+16)+'px'});
+
+const NAMES={A:['A','Traditional MCP, all tools loaded'],B:['B','Dynamic tool search'],C:['C','Search plus a Skill'],'C+':['C+','C plus a stable idempotency key'],D:['D','SkillFlowIQ']};
+function outcomes(){const v=$('oview').value,lv=$('olevel').value;$('olevelbox').hidden=v!=='main';
+ const rows=v==='main'?D.agent_sim.main.filter(r=>r.mistakes===lv):D.agent_sim.ablation;
+ $('obars').innerHTML=rows.map(r=>{const n=v==='main'?NAMES[r.arch]:[r.arch,''];const seg=(k,c,ink,t)=>r[k]?`<div class="seg" style="width:${r[k]/r.tasks*100}%;background:var(--${c});color:${ink}" data-tip="${esc(n[0]+': '+r[k]+' of '+r.tasks+' '+t)}">${r[k]>=7?r[k]:''}</div>`:'';
+  return `<div><b>${esc(n[0])}</b><small>${esc(n[1])}</small></div><div class="track">${seg('correct','good','#111','correct')}${seg('honest_failure','warning','#111','stopped and said so')}${seg('silent_wrong','critical','#fff','wrong but reported as done')}</div>`}).join('');
+ const g=k=>D.agent_sim.ablation.find(r=>r.arch===k);
+ $('onote').textContent=v==='ablation'?`Without the gate, ${g('D - gate (verify at end)').wrong_effect_released} of 100 jobs had already published a wrong record when the final check ran. With it, ${g('D').wrong_effect_released} did. Those come from the agent picking the wrong input file, which no contract here can detect.`:lv==='none'?'With no mistakes, every setup is equally correct and SkillFlowIQ is only slower.':'The remaining red in D is the agent working correctly on the wrong input file. Verification cannot know what the user meant.';
+ $('otable').innerHTML=table([['Setup'],['Correct','n'],['95% interval','n'],['Stopped','n'],['Wrong, reported done','n'],['Wrong record out','n'],['Duplicates','n'],['Unauthorized sends','n'],['Median ms','n']],rows.map(r=>[r.arch,r.correct,r.correct_ci95.join('–')+'%',r.honest_failure,r.silent_wrong,r.wrong_effect_released,r.duplicate,r.unauthorized_executed+' of '+r.unauthorized_attempted,r.latency_ms_p50]))}
+$('oview').onchange=$('olevel').onchange=outcomes;outcomes();
+
+function context(){const n=+$('csel').value,rows=D.context.rows.filter(r=>r.catalog===n),m=Math.max(...rows.map(r=>r.bytes)),L={A:'Everything loaded',B:'Tool search',C:'Tool search plus a Skill','D guided':'SkillFlowIQ, agent does the steps','D run_skill':'SkillFlowIQ, engine does the steps'};
+ $('cbars').innerHTML=rows.map(r=>`<div><b>${esc(r.arch)}</b><small>${L[r.arch]}</small></div><div class="track" data-tip="${r.bytes.toLocaleString('en')} bytes, about ${r.tokens_estimate.toLocaleString('en')} tokens (estimate)"><div style="width:calc(${r.bytes/m} * (100% - 80px));min-width:2px;background:var(--${r.arch[0]==='D'?'accent':'muted'});border-radius:0 4px 4px 0"></div><span class="val">${kb(r.bytes)}</span></div>`).join('')}
+$('csel').onchange=context;context();
+
+$('dtable').innerHTML=table([['Tools','n'],['Query style'],['Right tool first','n'],['In the top 5','n'],['Search time, 95th pct','n']],D.discovery.rows.map(r=>[r.catalog,r.queries,Math.round(r.recall_at_1*100)+'%',Math.round(r.recall_at_5*100)+'%',r.search_p95_us+' µs']));
+function dlist(){const n=+$('dcat').value;$('dq').innerHTML=D.discovery.examples.map((e,i)=>e.catalog===n?`<option value="${i}">${esc(e.query)}</option>`:'').join('');dshow()}
+function dshow(){const e=D.discovery.examples[$('dq').value];$('dres').innerHTML=(e.top.length?table([['Rank','n'],['Tool'],['Score','n'],['']],e.top.map((t,i)=>[i+1,t.name,t.score,t.name===e.wanted?'✓ wanted':''])):'<p>No match. The engine returns the list of servers instead of padding with random tools.</p>')+`<p class="sub" style="margin-top:10px">Wanted: <code>${esc(e.wanted)}</code>. Found by ${esc(e.via==='servers'?'no method':e.via)}. Definitions loaded: ${kb(e.bytes)}.</p>`}
+$('dcat').onchange=dlist;$('dq').onchange=dshow;dlist();
+
+const POINT={before_effect:'before the effect',before_intent:'before the intent is saved',after_intent:'after the intent, before the call',after_effect:'after the effect, before it is recorded',after_record:'after it is recorded',in_verify:'during verification'};
+$('xtable').innerHTML=table([['System'],['Tool offers'],['Killed'],['Completed','n'],['Said “unknown”','n'],['Duplicates','n']],D.crash.rows.map(r=>[r.system,r.tool_contract==='-'?'nothing used':r.tool_contract,POINT[r.killed_at],r.completed+' of '+r.trials,r.reported_unknown,r.duplicates]));
+const V=D.verifier;$('vtext').textContent=`Good runs were executed, then changed in known ways. Inside the contract's reach it missed ${V.false_negative_covered.k} of ${V.false_negative_covered.n} (95% upper bound ${V.false_negative_covered.ci95[1]}%). Counting errors no contract covers, it missed ${V.false_negative_all.k} of ${V.false_negative_all.n}. It wrongly rejected ${V.false_positive.k} of ${V.false_positive.n} acceptable results. The author chose the mix, so these rates describe this set only.`;
+$('vtable').innerHTML=table([['Change'],['Group'],['Result still correct?'],['Accepted','n'],['Verdict']],V.rows.map(r=>[r.class,r.group,r.result_is_correct?'yes':'no',r.accepted+' of '+r.trials,r.verdict_right===r.trials?'✓ right':'✕ wrong']));
+const S=D.security,P=S.compared_with_plain_mcp;$('stext').textContent=`${S.stopped} of ${S.attacks} stopped, judged by what actually happened. ${P.attacks} of them were also tried against the same tool server without SkillFlowIQ, which stopped ${P.plain_mcp}. The three misses are known gaps.`;
+$('stable').innerHTML=table([['Attack'],['Defence'],['SkillFlowIQ'],['Plain MCP']],S.rows.map(r=>[r.attack,r.layer.toLowerCase(),r.stopped?'✓ stopped':'✕ not stopped',r.stopped_by_plain_mcp===null?'not applicable':r.stopped_by_plain_mcp?'✓ stopped':'✕ not stopped']));
+$('ktable').innerHTML=table([['Setup'],['Median ms','n'],['95th pct ms','n'],['CPU ms per run','n'],['Times plain','n']],D.overhead.rows.map(r=>[r.case,r.p50_ms,r.p95_ms,r.cpu_ms_per_run_incl_children,r.times_plain+'×']));
+$('kmem').textContent=`Memory: ${D.overhead.memory.server_rss_mib} MiB for the server and ${D.overhead.memory.workbench_rss_mib} MiB for the demo tool server. Most of the default overhead is starting a Python process for each verification.`;
+
+let run,pos=0,timer;const sel=$('rsel');sel.innerHTML=D.runs.map((r,i)=>`<option value="${i}">${esc(r.title)}</option>`).join('');
+const BAD=/failed|invalidated|suspicious|rejected|indeterminate/,OK=/succeeded|approved|adopted/;
+const isBad=e=>BAD.test(e.type)||(e.type==='policy.decision'&&!e.payload.allowed)||(e.type==='verification.report'&&!e.payload.passed);
+function say(e){const p=e.payload;switch(e.type){case'policy.decision':return(p.allowed?'allowed ':'DENIED ')+p.tool+(p.allowed?'':': '+p.reason);case'verification.report':return p.phase+' check: '+(p.passed?p.checks+' passed':'failed '+p.failed.join(', '));case'verification.failed':return p.failed.map(f=>f.id+': '+f.detail).join('; ');case'step.started':return p.tool;case'step.succeeded':return p.how+(p.how==='adopted'?' (already at the target)':'');case'run.corrective':return'run again: '+p.rerun.join(', ');case'run.status':return p.from+' → '+p.to;case'effect.intent':return'saved before calling '+p.tool;case'step.retry':return p.error.message;case'run.recovered':return'interrupted: '+p.interrupted_steps.join(', ');default:return p.reason||p.by||''}}
+function draw(){const st={};run.graph.forEach(g=>st[g.id]='pending');run.events.slice(0,pos+1).forEach(e=>{if(!e.step)return;if(e.type==='step.started')st[e.step]='running';if(e.type==='step.succeeded')st[e.step]='succeeded';if(e.type==='step.invalidated')st[e.step]='pending';if(/step\.(failed|indeterminate)/.test(e.type))st[e.step]='bad';if(e.type==='step.waiting_approval')st[e.step]='waiting'});
+ const W={pending:'not started',running:'running',succeeded:'done',bad:'failed or unknown',waiting:'waiting for a person'};
+ $('rgraph').innerHTML=run.graph.map(g=>`<div class="node" data-s="${st[g.id]}"><b>${esc(g.id)}</b><span>${W[st[g.id]]}${g.mandatory?'':', optional'}<br>${g.needs.length?'needs '+esc(g.needs.join(', ')):'no dependencies'}</span></div>`).join('');
+ [...$('rlog').children].forEach((d,i)=>d.classList.toggle('cur',i===pos));const c=$('rlog').children[pos];if(c)$('rlog').scrollTop=c.offsetTop-$('rlog').offsetTop-120;$('rpos').value=pos;
+ const end=pos===run.events.length-1,F={completed:'Completed with a receipt.',failed_verification:'Ended as failed verification.',indeterminate:'Ended as unknown, for a person to check.',running:'Not accepted as finished.'};$('rout').innerHTML=end?`<b>${F[run.status]||esc(run.status)}</b> Records at the target: ${run.records_at_target}.`:`Event ${pos+1} of ${run.events.length}`}
+function show(r){run=r;clearInterval(timer);timer=0;$('rplay').textContent='Play';$('rtext').textContent=r.text+(r.live?' (Just executed on this machine.)':' (Recorded from a real execution.)');$('rlog').innerHTML=r.events.map(e=>`<div class="${isBad(e)?'bad':OK.test(e.type)?'ok':''}"><i>${String(e.ms).padStart(6)} ms</i> ${esc(e.type)} ${e.step?'<b>'+esc(e.step)+'</b> ':''}<i>${esc(say(e))}</i></div>`).join('');$('rpos').max=r.events.length-1;
+ const T=Math.max(1,...r.spans.map(s=>s.start+s.ms));$('rspans').innerHTML=r.spans.map(s=>`<div class="sp" data-tip="${esc(s.name+' '+(s.step||s.phase)+' '+(s.tool||'')+': '+s.ms+' ms'+(s.ok?'':', error'))}"><div>${esc(s.name)} ${esc(s.name==='step'?s.step:s.phase)}</div><div><i class="${s.ok?(s.name==='verify'?'v':''):'err'}" style="left:${s.start/T*99}%;width:${s.ms/T*99}%"></i></div></div>`).join('');pos=r.events.length-1;draw()}
+sel.onchange=()=>show(D.runs[sel.value]);$('rpos').oninput=e=>{pos=+e.target.value;draw()};
+$('rplay').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('rplay').textContent='Play';return}if(pos>=run.events.length-1)pos=-1;$('rplay').textContent='Pause';timer=setInterval(()=>{pos++;draw();if(pos>=run.events.length-1){clearInterval(timer);timer=0;$('rplay').textContent='Play'}},320)};
+if(TOKEN){$('rlive').hidden=false;$('rlive').onclick=async()=>{const b=$('rlive');b.disabled=true;b.textContent='Running…';try{const r=await fetch('/run/'+run.key,{method:'POST',headers:{'X-Token':TOKEN}});if(!r.ok)throw 0;show({...await r.json(),live:true})}catch{$('rout').textContent='The run could not be started. Is the local server still running?'}b.disabled=false;b.textContent='Run it now'}}
+show(D.runs[1]);sel.value=1;
+
+const C=D.claude,L=D.claude_live;$('ctext').innerHTML=(C?`<p><b>Connection: confirmed.</b> Claude Code ${esc(C.claude_code_version)} started the server and reported it as “${esc(C.server_status)}” with ${C.tools.length} tools. No model was called.</p>`:'')+(L?`<p><b>Live evaluation:</b> real Claude Code runs on ${esc(L.date)}.</p>`+table([['Setup'],['Runs','n'],['Correct','n'],['Wrong, reported done','n']],L.rows.map(r=>[r.arm,r.runs,r.correct,r.silent_wrong])):'<p><b>Live evaluation: not run yet.</b> It needs a signed-in Claude plan. The harness is in <code>live/claude_eval.py</code>, and results appear here after a rebuild. Nothing on this page comes from a Claude response.</p>');
+</script>
+</body></html>

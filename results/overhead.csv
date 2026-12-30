@@ -1,0 +1,6 @@
+case,runs,p50_ms,p95_ms,cpu_ms_per_run_incl_children,times_plain
+plain MCP calls,30,20.0,24.3,48.4,1.0
+"engine, no verification",30,45.7,54.5,69.8,2.29
+"engine, verifier in-process",30,63.4,71.4,86.6,3.17
+"engine, verifier in-process, no fsync per commit",30,54.0,62.0,85.7,2.7
+"engine, verifier in its own process (default)",30,309.3,377.8,344.8,15.46

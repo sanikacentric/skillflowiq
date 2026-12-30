@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skillflowiq": {
+      "command": "skillflowiq",
+      "args": ["serve", "--home", "${SKILLFLOWIQ_HOME:-./skillflowiq-home}"]
+    }
+  }
+}

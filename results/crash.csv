@@ -1,0 +1,20 @@
+system,tool_contract,killed_at,trials,completed,reported_unknown,duplicates,missing_but_claimed,recovery_ms_median
+"restart, no key",-,before_effect,5,5,0,0,0,
+"restart, stable key",key,before_effect,5,5,0,0,0,
+"restart, no key",-,after_effect,5,5,0,5,0,
+"restart, stable key",key,after_effect,5,5,0,0,0,
+SkillFlowIQ,key,before_intent,5,5,0,0,0,27.9
+SkillFlowIQ,key,after_intent,5,5,0,0,0,29.3
+SkillFlowIQ,key,after_effect,5,5,0,0,0,25.4
+SkillFlowIQ,key,after_record,5,5,0,0,0,13.7
+SkillFlowIQ,key,in_verify,5,5,0,0,0,28.5
+SkillFlowIQ,readback,before_intent,5,5,0,0,0,27.5
+SkillFlowIQ,readback,after_intent,5,5,0,0,0,35.3
+SkillFlowIQ,readback,after_effect,5,5,0,0,0,29.0
+SkillFlowIQ,readback,after_record,5,5,0,0,0,15.3
+SkillFlowIQ,readback,in_verify,5,5,0,0,0,28.5
+SkillFlowIQ,none,before_intent,5,5,0,0,0,33.5
+SkillFlowIQ,none,after_intent,5,0,5,0,0,16.6
+SkillFlowIQ,none,after_effect,5,0,5,0,0,19.8
+SkillFlowIQ,none,after_record,5,5,0,0,0,15.9
+SkillFlowIQ,none,in_verify,5,5,0,0,0,30.0

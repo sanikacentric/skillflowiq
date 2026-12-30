@@ -1,0 +1,36 @@
+# Operator-owned policy. Anything not listed here is denied.
+# `effect` and `idempotency` are your statements about a tool. The hints a server sends about its
+# own tools (MCP annotations) are untrusted and are ignored.
+version: 1
+servers:
+  workbench:
+    command: "${PYTHON}"
+    args: ["-m", "skillflowiq.workbench", "--root", "${WORKSPACE}", "--outbox", "${WORKSPACE}/outbox.db"]
+# Relative paths are resolved against the first read root, which must be the server's own root.
+read_roots: ["${WORKSPACE}"]
+write_roots: ["${WORKSPACE}/reports"]
+tools:
+  workbench/list_files: {allow: true, effect: read, path_params: {path: read}}
+  workbench/read_text: {allow: true, effect: read, path_params: {path: read}}
+  workbench/hash_file: {allow: true, effect: read, path_params: {path: read}}
+  workbench/count_lines: {allow: true, effect: read, path_params: {path: read}}
+  workbench/python_symbols: {allow: true, effect: read, path_params: {path: read}}
+  workbench/find_markers: {allow: true, effect: read, path_params: {path: read}}
+  workbench/csv_profile: {allow: true, effect: read, path_params: {path: read}}
+  workbench/csv_aggregate: {allow: true, effect: read, path_params: {path: read}}
+  workbench/csv_total: {allow: true, effect: read, path_params: {path: read}}
+  workbench/csv_total_streaming: {allow: true, effect: read, path_params: {path: read}}
+  workbench/describe_column: {allow: true, effect: read, path_params: {path: read}}
+  workbench/digest_batch: {allow: true, effect: read, timeout_s: 600, path_params: {path: read}}
+  workbench/find_record: {allow: true, effect: read}
+  workbench/write_report: {allow: true, effect: write, path_params: {path: write}}
+  # Safe to repeat: the target de-duplicates on the key.
+  workbench/publish_record: {allow: true, effect: external, idempotency: key, key_param: idempotency_key}
+  # Needs a person. The target can be asked whether the effect already happened.
+  workbench/append_record:
+    allow: true
+    effect: external
+    approval: true
+    idempotency: readback
+    readback: {tool: workbench/find_record, args: {channel: channel, reference: reference}}
+  # workbench/fire_and_forget is not listed, so it is denied.

@@ -1,0 +1,145 @@
+{
+ "kind": "measured bytes of real payloads, synthetic catalog; tokens are bytes / 4",
+ "rows": [
+  {
+   "catalog": 17,
+   "arch": "A",
+   "bytes": 4862,
+   "tokens_estimate": 1216,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 17,
+   "arch": "B",
+   "bytes": 4185,
+   "tokens_estimate": 1046,
+   "vs_A_pct": 86.1
+  },
+  {
+   "catalog": 17,
+   "arch": "C",
+   "bytes": 5593,
+   "tokens_estimate": 1398,
+   "vs_A_pct": 115.0
+  },
+  {
+   "catalog": 17,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 97.9
+  },
+  {
+   "catalog": 17,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 68.2
+  },
+  {
+   "catalog": 100,
+   "arch": "A",
+   "bytes": 45478,
+   "tokens_estimate": 11370,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 100,
+   "arch": "B",
+   "bytes": 5420,
+   "tokens_estimate": 1355,
+   "vs_A_pct": 11.9
+  },
+  {
+   "catalog": 100,
+   "arch": "C",
+   "bytes": 6828,
+   "tokens_estimate": 1707,
+   "vs_A_pct": 15.0
+  },
+  {
+   "catalog": 100,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 10.5
+  },
+  {
+   "catalog": 100,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 7.3
+  },
+  {
+   "catalog": 500,
+   "arch": "A",
+   "bytes": 246895,
+   "tokens_estimate": 61724,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 500,
+   "arch": "B",
+   "bytes": 5405,
+   "tokens_estimate": 1351,
+   "vs_A_pct": 2.2
+  },
+  {
+   "catalog": 500,
+   "arch": "C",
+   "bytes": 6813,
+   "tokens_estimate": 1703,
+   "vs_A_pct": 2.8
+  },
+  {
+   "catalog": 500,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 1.9
+  },
+  {
+   "catalog": 500,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 1.3
+  },
+  {
+   "catalog": 1000,
+   "arch": "A",
+   "bytes": 498685,
+   "tokens_estimate": 124671,
+   "vs_A_pct": 100.0
+  },
+  {
+   "catalog": 1000,
+   "arch": "B",
+   "bytes": 5393,
+   "tokens_estimate": 1348,
+   "vs_A_pct": 1.1
+  },
+  {
+   "catalog": 1000,
+   "arch": "C",
+   "bytes": 6801,
+   "tokens_estimate": 1700,
+   "vs_A_pct": 1.4
+  },
+  {
+   "catalog": 1000,
+   "arch": "D guided",
+   "bytes": 4760,
+   "tokens_estimate": 1190,
+   "vs_A_pct": 1.0
+  },
+  {
+   "catalog": 1000,
+   "arch": "D run_skill",
+   "bytes": 3314,
+   "tokens_estimate": 828,
+   "vs_A_pct": 0.7
+  }
+ ]
+}

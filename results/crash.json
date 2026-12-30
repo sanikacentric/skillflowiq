@@ -1,0 +1,977 @@
+{
+ "kind": "deterministic runtime, real SIGKILL",
+ "repeats": 5,
+ "rows": [
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "before_effect",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "before_effect",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "after_effect",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 5,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": null
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "before_intent",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 27.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_intent",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 29.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 25.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_record",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 13.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "in_verify",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 28.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "before_intent",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 27.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_intent",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 35.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_effect",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 29.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_record",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 15.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "in_verify",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 28.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "before_intent",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 33.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_intent",
+   "trials": 5,
+   "completed": 0,
+   "reported_unknown": 5,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 16.6
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_effect",
+   "trials": 5,
+   "completed": 0,
+   "reported_unknown": 5,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 19.8
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_record",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 15.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "in_verify",
+   "trials": 5,
+   "completed": 5,
+   "reported_unknown": 0,
+   "duplicates": 0,
+   "missing_but_claimed": 0,
+   "recovery_ms_median": 30.0
+  }
+ ],
+ "trials": [
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "before_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 2,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 2,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 2,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 2,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, no key",
+   "tool_contract": "-",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 2,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "restart, stable key",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": null
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 28.1
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 32.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 26.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 26.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 27.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 29.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 32.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 26.8
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 34.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 25.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 29.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 23.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 25.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 25.2
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 31.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 13.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 13.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 21.1
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 13.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 95.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 27.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 25.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 30.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 28.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "key",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 35.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 25.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 34.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 27.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 32.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 24.8
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 35.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 28.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 44.8
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 31.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 41.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 29.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 32.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 25.1
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 26.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_effect",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 33.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 15.2
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 113.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 14.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 16.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 15.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 28.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 27.1
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 31.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 27.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "readback",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 32.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 37.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 33.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 28.6
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 33.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "before_intent",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 36.6
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_intent",
+   "status": "indeterminate",
+   "records": 0,
+   "recovery_ms": 17.6
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_intent",
+   "status": "indeterminate",
+   "records": 0,
+   "recovery_ms": 16.6
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_intent",
+   "status": "indeterminate",
+   "records": 0,
+   "recovery_ms": 21.7
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_intent",
+   "status": "indeterminate",
+   "records": 0,
+   "recovery_ms": 15.3
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_intent",
+   "status": "indeterminate",
+   "records": 0,
+   "recovery_ms": 16.2
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_effect",
+   "status": "indeterminate",
+   "records": 1,
+   "recovery_ms": 15.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_effect",
+   "status": "indeterminate",
+   "records": 1,
+   "recovery_ms": 19.8
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_effect",
+   "status": "indeterminate",
+   "records": 1,
+   "recovery_ms": 20.8
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_effect",
+   "status": "indeterminate",
+   "records": 1,
+   "recovery_ms": 17.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_effect",
+   "status": "indeterminate",
+   "records": 1,
+   "recovery_ms": 20.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 14.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 15.9
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 16.5
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 15.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "after_record",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 16.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 30.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 27.6
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 26.4
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 39.0
+  },
+  {
+   "system": "SkillFlowIQ",
+   "tool_contract": "none",
+   "killed_at": "in_verify",
+   "status": "completed",
+   "records": 1,
+   "recovery_ms": 32.9
+  }
+ ]
+}
